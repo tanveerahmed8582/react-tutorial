@@ -14,16 +14,21 @@ const UseEffectExample = () => {
   const handleNum3 = () => {
     setNum3(num3 + 1);
   };
+
   //useEffect without dependency, called setup function every time when component is rendered
   useEffect(() => {
     console.log("useEffect without dependency is called");
   });
 
-  //useEffect with dependency Array, Called cetup function only one time, when component is mounted
-
+  //useEffect with dependency Array, Called setup function only one time, when component is mounted
   useEffect(() => {
-    console.log("useEffect with Empty Dependency is called");
-  });
+    console.log("useEffect with Empty Dependency array is called");
+  }, []);
+
+  //UseEffect with dependency, called setup function every time when dependency is changed
+  useEffect(() => {
+    return console.log("useEffect with dependency is called");
+  }, [num2]);
 
   return (
     <>
